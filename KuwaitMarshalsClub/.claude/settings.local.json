@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Read(//mnt/c/Users/506719/source/repos/KuwaitMarshalsClub/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

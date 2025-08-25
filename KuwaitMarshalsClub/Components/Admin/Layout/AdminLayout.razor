@@ -1,0 +1,97 @@
+@inherits LayoutComponentBase
+
+<HeadContent>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="admin.css" />
+</HeadContent>
+
+<!-- Admin Layout Wrapper -->
+<div class="admin-layout">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo-header">
+                    <i class="fas fa-flag-checkered"></i>
+                    <span>Kuwait Racing Track</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn">
+                    <i class="far fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar">AM</div>
+                    <div class="user-info">
+                        <div class="user-name">Admin Marshal</div>
+                        <div class="user-role">Chief Marshal</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-menu">
+            <div class="menu-section">
+                <div class="menu-label">Main Navigation</div>
+                <a href="/admin" class="menu-item active" onclick="setActive(this)">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/admin/accounts" class="menu-item" onclick="setActive(this)">
+                    <i class="fas fa-users"></i>
+                    <span>Manage Accounts</span>
+                </a>
+                <a href="/admin/marshals" class="menu-item" onclick="setActive(this)">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Manage Marshals</span>
+                </a>
+                <a href="/admin/events" class="menu-item" onclick="setActive(this)">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Manage Events</span>
+                </a>
+                <a href="/admin/calendar" class="menu-item" onclick="setActive(this)">
+                    <i class="fas fa-calendar-week"></i>
+                    <span>Manage Calendar</span>
+                </a>
+                <a href="/admin/signin" class="menu-item" onclick="setActive(this)">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Manage Sign-in</span>
+                </a>
+            </div>
+            <div class="menu-section">
+                <div class="menu-label">Reports & Analytics</div>
+                <a href="/admin/performance-reports" class="menu-item" onclick="setActive(this)">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Performance Reports</span>
+                </a>
+                <a href="/admin/event-reports" class="menu-item" onclick="setActive(this)">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Event Reports</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+        <main class="main-content">
+            @Body
+        </main>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+
+@code {
+    // Layout-specific logic can go here later.
+}
